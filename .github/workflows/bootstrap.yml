@@ -17,8 +17,10 @@ jobs:
             inner=$(find /tmp/pkg -maxdepth 2 -name package.json | head -1)
             if [ -n "$inner" ]; then cp -a "$(dirname "$inner")"/. /tmp/pkg/; fi
           fi
+          if [ -f /tmp/pkg/.github/workflows/ci.yml ]; then cp /tmp/pkg/.github/workflows/ci.yml /tmp/ci.yml.txt; rm -rf /tmp/pkg/.github/workflows; fi
           cp -a /tmp/pkg/. .
-          rm -f website-health-mcp-files.zip .github/workflows/bootstrap.yml
+          if [ -f /tmp/ci.yml.txt ]; then cp /tmp/ci.yml.txt ci.yml.txt; fi
+          rm -f website-health-mcp-files.zip
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
