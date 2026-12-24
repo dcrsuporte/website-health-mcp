@@ -1,0 +1,27 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [18, 20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+      - name: Validate server.json / package.json consistency
+        run: |
+          node -e "
+            const pkg = require('./package.json');
+            const srv = require('./server.json');
+            if (pkg.mcpName !== srv.name) throw new Error('mcpName != server.json name');
+            if (pkg.version !== srv.version) throw new Error('version mismatch');
+            if (srv.description.length > 100) throw new Error('description > 100 chars');
+            console.log('metadata OK');
+          "

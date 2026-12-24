@@ -1,0 +1,48 @@
+{
+  "author": "DCR Suporte em Tecnologia (https://dcrsuporte.com.br)",
+  "bin": {
+    "website-health-mcp": "server.js"
+  },
+  "bugs": {
+    "url": "https://github.com/dcrsuporte/website-health-mcp/issues"
+  },
+  "description": "MCP server that audits a public domain: HTTPS, TLS expiry, security headers, MX/SPF/DMARC, score and issues. Read-only, SSRF-safe, zero dependencies.",
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "server.js",
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "homepage": "https://github.com/dcrsuporte/website-health-mcp#readme",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "website-audit",
+    "tls",
+    "ssl",
+    "dns",
+    "dmarc",
+    "spf",
+    "security-headers",
+    "uptime"
+  ],
+  "license": "MIT",
+  "main": "server.js",
+  "mcpName": "io.github.dcrsuporte/website-health",
+  "name": "@dcrsuporte/website-health-mcp",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dcrsuporte/website-health-mcp.git"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "version": "0.1.0"
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "description": "Audit a domain: HTTPS, TLS expiry, security headers, MX/SPF/DMARC, score and issues.",
+  "name": "io.github.dcrsuporte/website-health",
+  "packages": [
+    {
+      "identifier": "@dcrsuporte/website-health-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.0"
+    }
+  ],
+  "repository": {
+    "source": "github",
+    "url": "https://github.com/dcrsuporte/website-health-mcp"
+  },
+  "title": "DCR Website Health",
+  "version": "0.1.0"
+}
